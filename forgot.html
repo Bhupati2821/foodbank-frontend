@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgot Password - Food Bank</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="forgot.css">
+</head>
+<body class="forgot-body" data-page="forgot">
+    <!-- Navigation Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="home.html">
+                <img src="logo.jpg" alt="FoodBank Logo" width="40" height="40" class="d-inline-block align-text-top me-2">
+                FoodBank
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="login.html">
+                    <i class="fas fa-sign-in-alt me-1"></i>Back to Login
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-5 col-md-7">
+                <!-- Progress Steps -->
+                <div class="progress-steps mb-5">
+                    <div class="steps">
+                        <div class="step active" data-step="1">
+                            <div class="step-circle">1</div>
+                            <div class="step-label">Verify Email</div>
+                        </div>
+                        <div class="step" data-step="2">
+                            <div class="step-circle">2</div>
+                            <div class="step-label">Security Check</div>
+                        </div>
+                        <div class="step" data-step="3">
+                            <div class="step-circle">3</div>
+                            <div class="step-label">New Password</div>
+                        </div>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Page Header -->
+                <div class="page-header text-center mb-4">
+                    <i class="fas fa-key fa-3x text-primary mb-3"></i>
+                    <h2 class="fw-bold text-white">Reset Your Password</h2>
+                    <p class="text-white">Enter your email to receive password reset instructions</p>
+                </div>
+
+                <!-- Recovery Card -->
+                <div class="card recovery-card shadow-lg">
+                    <div class="card-body p-4">
+                        <!-- Step 1: Email Verification -->
+                        <div class="recovery-step active" id="step1">
+                            <form id="emailForm" class="needs-validation" novalidate>
+                                <div class="form-floating mb-4">
+                                    <input type="email" class="form-control" id="recoveryEmail" placeholder="name@example.com" required>
+                                    <label for="recoveryEmail"><i class="fas fa-envelope me-2"></i>Email Address</label>
+                                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                                </div>
+
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-primary btn-lg">
+                                        <i class="fas fa-paper-plane me-2"></i>Send Reset Link
+                                    </button>
+                                </div>
+                            </form>
+
+                            <div class="text-center mt-3">
+                                <small class="text-muted">
+                                    Remember your password? 
+                                    <a href="login.html" class="text-decoration-none">Back to login</a>
+                                </small>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Security Questions -->
+                        <div class="recovery-step" id="step2">
+                            <div class="text-center mb-4">
+                                <i class="fas fa-shield-alt fa-2x text-warning mb-2"></i>
+                                <h5>Security Verification</h5>
+                                <p class="text-muted">Answer your security question</p>
+                            </div>
+
+                            <form id="securityForm">
+                                <div class="mb-3">
+                                    <label class="form-label">Security Question</label>
+                                    <div class="security-question bg-light p-3 rounded mb-3">
+                                        <strong id="securityQuestion">What was the name of your first pet?</strong>
+                                    </div>
+                                </div>
+
+                                <div class="form-floating mb-4">
+                                    <input type="text" class="form-control" id="securityAnswer" placeholder="Your answer" required>
+                                    <label for="securityAnswer"><i class="fas fa-key me-2"></i>Your Answer</label>
+                                </div>
+
+                                <div class="d-grid gap-2">
+                                    <button type="submit" class="btn btn-warning btn-lg">
+                                        <i class="fas fa-check me-2"></i>Verify Answer
+                                    </button>
+                                    <button type="button" class="btn btn-outline-secondary" onclick="previousStep()">
+                                        <i class="fas fa-arrow-left me-2"></i>Back
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Step 3: New Password -->
+                        <div class="recovery-step" id="step3">
+                            <div class="text-center mb-4">
+                                <i class="fas fa-lock fa-2x text-success mb-2"></i>
+                                <h5>Create New Password</h5>
+                                <p class="text-muted">Enter your new password</p>
+                            </div>
+
+                            <form id="passwordResetForm" class="needs-validation" novalidate>
+                                <div class="form-floating mb-3">
+                                    <input type="password" class="form-control" id="newPasswordReset" placeholder="New password" required minlength="6">
+                                    <label for="newPasswordReset"><i class="fas fa-lock me-2"></i>New Password</label>
+                                    <div class="invalid-feedback">Password must be at least 6 characters.</div>
+                                </div>
+
+                                <div class="form-floating mb-4">
+                                    <input type="password" class="form-control" id="confirmPasswordReset" placeholder="Confirm password" required>
+                                    <label for="confirmPasswordReset"><i class="fas fa-lock me-2"></i>Confirm Password</label>
+                                    <div class="invalid-feedback">Passwords must match.</div>
+                                </div>
+
+                                <!-- Password Strength -->
+                                <div class="password-strength mb-3">
+                                    <div class="strength-bar">
+                                        <div class="strength-fill" id="resetStrengthFill"></div>
+                                    </div>
+                                    <small class="strength-text" id="resetStrengthText">Password strength</small>
+                                </div>
+
+                                <div class="d-grid gap-2">
+                                    <button type="submit" class="btn btn-success btn-lg">
+                                        <i class="fas fa-check-circle me-2"></i>Reset Password
+                                    </button>
+                                    <button type="button" class="btn btn-outline-secondary" onclick="previousStep()">
+                                        <i class="fas fa-arrow-left me-2"></i>Back
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Success Message -->
+                        <div class="recovery-step" id="stepSuccess">
+                            <div class="text-center py-4">
+                                <i class="fas fa-check-circle fa-4x text-success mb-3"></i>
+                                <h4 class="text-success">Password Reset Successful!</h4>
+                                <p class="text-muted">Your password has been updated successfully.</p>
+                                <div class="success-details bg-light p-3 rounded mb-4">
+                                    <p class="mb-1"><strong>Email:</strong> <span id="successEmail"></span></p>
+                                    <p class="mb-0"><strong>Time:</strong> <span id="successTime"></span></p>
+                                </div>
+                                <a href="login.html" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-sign-in-alt me-2"></i>Login Now
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Help Section -->
+                <div class="card help-card shadow-sm mt-4">
+                    <div class="card-body text-center">
+                        <h6><i class="fas fa-life-ring me-2"></i>Need Help?</h6>
+                        <p class="small text-muted mb-2">Contact our support team if you need assistance</p>
+                        <div class="contact-info">
+                            <small><i class="fas fa-phone me-1"></i>+1 (555) 123-HELP</small>
+                            <small class="ms-3"><i class="fas fa-envelope me-1"></i>support@foodbank.org</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="custom-footer text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 Food Bank | Designed with <i class="fas fa-heart text-danger"></i></p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="forgot.js"></script>
+</body>
+</html>

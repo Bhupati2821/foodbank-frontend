@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Food Bank</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="account.css">
+</head>
+<body class="profile-body" data-page="account">
+    <!-- Navigation Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="home.html">
+                <img src="logo.jpg" alt="FoodBank Logo" width="40" height="40" class="d-inline-block align-text-top me-2">
+                FoodBank
+            </a>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html">
+                            <i class="fas fa-home me-1"></i>Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="donate.html">
+                            <i class="fas fa-hand-holding-heart me-1"></i>Donate
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="request.html">
+                            <i class="fas fa-hands-helping me-1"></i>Request
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="notification.html">
+                            <i class="fas fa-bell me-1"></i>Requests
+                            <span class="badge bg-warning ms-1" id="navNotificationBadge">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href=#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle me-1"></i>Account
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="account.html"><i class="fas fa-user me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="password.html"><i class="fas fa-lock me-2"></i>Password</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="multiuser.html"><i class="fas fa-exchange-alt me-2"></i>Switch Account</a></li>
+                            <li><a class="dropdown-item text-danger" href="#" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <!-- Page Header -->
+                <div class="page-header text-center mb-5">
+                    <h1 class="display-4 fw-bold text-white mb-3">
+                        <i class="fas fa-user-circle me-3"></i>My Profile
+                    </h1>
+                    <p class="lead text-white">Manage your account information and activity</p>
+                </div>
+
+                <!-- Profile Overview -->
+                <div class="row mb-5">
+                    <div class="col-md-4">
+                        <div class="card profile-card shadow-lg text-center">
+                            <div class="card-body py-5">
+                                <div class="profile-avatar mb-3">
+                                    <i class="fas fa-user fa-4x text-primary"></i>
+                                </div>
+                                <h3 id="profileName">Loading...</h3>
+                                <p class="text-muted" id="profileRole">Food Bank Member</p>
+                                <div class="profile-stats">
+                                    <div class="row text-center">
+                                        <div class="col-6">
+                                            <h4 class="mb-1" id="donationsCount">0</h4>
+                                            <small>Donations</small>
+                                        </div>
+                                        <div class="col-6">
+                                            <h4 class="mb-1" id="requestsCount">0</h4>
+                                            <small>Requests</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Account Verification -->
+                        <div class="card verification-card shadow-lg mt-4">
+                            <div class="card-body text-center">
+                                <i class="fas fa-shield-alt fa-2x text-success mb-3"></i>
+                                <h5>Account Verified</h5>
+                                <p class="text-muted small">Your account is fully verified and active</p>
+                                <div class="verification-badge">
+                                    <i class="fas fa-check-circle me-2"></i>
+                                    <span>Verified Member</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-8">
+                        <!-- Profile Information Card -->
+                        <div class="card info-card shadow-lg">
+                            <div class="card-header">
+                                <h4 class="mb-0"><i class="fas fa-user-edit me-2"></i>Profile Information</h4>
+                            </div>
+                            <div class="card-body">
+                                <form id="profileForm" class="needs-validation" novalidate>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-floating mb-3">
+                                                <input type="text" class="form-control" id="fullName" placeholder="Full Name" required>
+                                                <label for="fullName"><i class="fas fa-user me-2"></i>Full Name</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-floating mb-3">
+                                                <input type="email" class="form-control" id="email" placeholder="Email Address" required>
+                                                <label for="email"><i class="fas fa-envelope me-2"></i>Email Address</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-floating mb-3">
+                                                <input type="tel" class="form-control" id="mobile" placeholder="Mobile Number" required>
+                                                <label for="mobile"><i class="fas fa-phone me-2"></i>Mobile Number</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-floating mb-3">
+                                                <input type="text" class="form-control" id="location" placeholder="Location">
+                                                <label for="location"><i class="fas fa-map-marker-alt me-2"></i>Location</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-floating mb-4">
+                                        <textarea class="form-control" id="address" placeholder="Full Address" style="height: 100px"></textarea>
+                                        <label for="address"><i class="fas fa-home me-2"></i>Full Address</label>
+                                    </div>
+
+                                    <!-- OTP Verification Section -->
+                                    <div class="otp-section mb-4">
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <h6 class="mb-0"><i class="fas fa-shield-alt me-2"></i>Secure Verification</h6>
+                                            <button type="button" class="btn btn-outline-primary btn-sm" onclick="sendOTP()">
+                                                <i class="fas fa-paper-plane me-1"></i>Send OTP
+                                            </button>
+                                        </div>
+                                        
+                                        <div id="otpSection" style="display: none;">
+                                            <div class="alert alert-info">
+                                                <i class="fas fa-info-circle me-2"></i>
+                                                OTP has been sent to your mobile number. Please enter it below.
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-8">
+                                                    <div class="form-floating mb-3">
+                                                        <input type="text" class="form-control" id="otpInput" placeholder="Enter OTP" maxlength="6">
+                                                        <label for="otpInput"><i class="fas fa-key me-2"></i>Enter OTP</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <button type="button" class="btn btn-success h-100 w-100" onclick="verifyOTP()">
+                                                        <i class="fas fa-check me-1"></i>Verify
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div id="otpMessage" class="mt-2"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                        <button type="button" class="btn btn-secondary me-md-2" onclick="resetForm()">
+                                            <i class="fas fa-undo me-1"></i>Reset
+                                        </button>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-save me-1"></i>Update Profile
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Activity Stats -->
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <div class="card stat-card shadow-sm">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-trophy fa-2x text-warning mb-2"></i>
+                                        <h3 id="impactScore">0</h3>
+                                        <p class="text-muted mb-0">Impact Score</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card stat-card shadow-sm">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-star fa-2x text-info mb-2"></i>
+                                        <h3 id="memberSince">2024</h3>
+                                        <p class="text-muted mb-0">Member Since</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity History -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card activity-card shadow-lg">
+                            <div class="card-header">
+                                <h4 class="mb-0"><i class="fas fa-history me-2"></i>Recent Activity</h4>
+                            </div>
+                            <div class="card-body">
+                                <ul class="nav nav-pills mb-3" id="activityTabs" role="tablist">
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link active" id="donations-tab" data-bs-toggle="pill" data-bs-target="#donations" type="button">
+                                            <i class="fas fa-donate me-1"></i>My Donations
+                                        </button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="requests-tab" data-bs-toggle="pill" data-bs-target="#requests" type="button">
+                                            <i class="fas fa-hands-helping me-1"></i>My Requests
+                                        </button>
+                                    </li>
+                                </ul>
+                                
+                                <div class="tab-content" id="activityTabsContent">
+                                    <div class="tab-pane fade show active" id="donations" role="tabpanel">
+                                        <div class="activity-list" id="donationsList">
+                                            <!-- Donations will be loaded here -->
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="requests" role="tabpanel">
+                                        <div class="activity-list" id="requestsList">
+                                            <!-- Requests will be loaded here -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="custom-footer text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 Food Bank | Designed with <i class="fas fa-heart text-danger"></i></p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="account.js"></script>
+</body>
+</html>

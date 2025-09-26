@@ -1,0 +1,225 @@
+.notifications-body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('siva.jpg') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+}
+
+.custom-navbar {
+    background: rgba(0, 0, 0, 0.95) !important;
+    backdrop-filter: blur(10px);
+}
+
+.page-header {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Stats Overview Card */
+.stats-overview-card {
+    background: linear-gradient(135deg, #6f42c1, #6610f2);
+    color: white;
+    border: none;
+    border-radius: 15px;
+}
+
+.stat-item {
+    padding: 1rem;
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.pending-stat { color: #ffc107; }
+.approved-stat { color: #17a2b8; }
+.delivered-stat { color: #28a745; }
+.total-stat { color: #e83e8c; }
+
+.stat-number {
+    font-size: 2.2rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* Filter Card */
+.filter-card {
+    background: rgba(255, 255, 255, 0.95);
+    border: none;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+}
+
+/* Requests Card */
+.requests-card {
+    background: rgba(255, 255, 255, 0.95);
+    border: none;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.requests-card .card-header {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    border: none;
+    border-radius: 15px 15px 0 0 !important;
+    padding: 1.5rem;
+}
+
+/* Request Items */
+.request-item {
+    border-left: 5px solid;
+    margin: 1rem;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    animation: slideIn 0.5s ease;
+}
+
+.request-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.request-item.pending {
+    border-left-color: #ffc107;
+    background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+}
+
+.request-item.approved {
+    border-left-color: #17a2b8;
+    background: linear-gradient(135deg, #d1ecf1, #bee5eb);
+}
+
+.request-item.delivered {
+    border-left-color: #28a745;
+    background: linear-gradient(135deg, #d4edda, #c3e6cb);
+}
+
+.request-item.cancelled {
+    border-left-color: #dc3545;
+    background: linear-gradient(135deg, #f8d7da, #f1b0b7);
+}
+
+.request-header {
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    padding: 1rem 1.5rem;
+}
+
+.request-body {
+    padding: 1.5rem;
+}
+
+.request-footer {
+    border-top: 1px solid rgba(0,0,0,0.1);
+    padding: 1rem 1.5rem;
+    background: rgba(0,0,0,0.02);
+}
+
+.custom-footer {
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    backdrop-filter: blur(10px);
+}
+
+/* Urgency Badges */
+.urgency-high { background: linear-gradient(135deg, #dc3545, #c82333); color: white; }
+.urgency-medium { background: linear-gradient(135deg, #ffc107, #e0a800); color: black; }
+.urgency-low { background: linear-gradient(135deg, #28a745, #218838); color: white; }
+
+/* Action Buttons */
+.btn-action {
+    border-radius: 20px;
+    padding: 0.5rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-action:hover {
+    transform: translateY(-1px);
+}
+
+/* Quick Actions Card */
+.quick-actions-card {
+    background: linear-gradient(135deg, #fd7e14, #e55a00);
+    color: white;
+    border: none;
+    border-radius: 15px;
+}
+
+/* Empty State */
+.empty-state {
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 0 0 15px 15px;
+}
+
+/* Form Controls in Modal */
+.donor-form input,
+.donor-form select {
+    border-radius: 8px;
+    border: 2px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.donor-form input:focus,
+.donor-form select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.new-request {
+    animation: pulse 0.6s ease;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .stat-number {
+        font-size: 1.8rem;
+    }
+    
+    .request-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .btn-action {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Status Dots */
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 0.5rem;
+}
+
+.status-pending { background-color: #ffc107; }
+.status-approved { background-color: #17a2b8; }
+.status-delivered { background-color: #28a745; }
+.status-cancelled { background-color: #dc3545; }
